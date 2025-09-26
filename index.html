@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulador de Temperatura</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      max-width: 800px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      margin-top: 5px;
+      padding: 5px;
+    }
+    canvas {
+      margin-top: 20px;
+      width: 100% !important;
+      height: auto !important;
+    }
+    #stats {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simulación de Temperatura</h1>
+
+  <form id="simForm">
+    <label>Capacidad térmica (C):
+      <input type="number" id="C" step="any" required>
+    </label>
+    <label>Temperatura ambiente (Tamb °C):
+      <input type="number" id="Tamb" step="any" required>
+    </label>
+    <label>Temperatura inicial (T0 °C):
+      <input type="number" id="T0" step="any" required>
+    </label>
+    <label>Potencia mínima (Pmin):
+      <input type="number" id="Pmin" step="any" required>
+    </label>
+    <label>Potencia máxima (Pmax):
+      <input type="number" id="Pmax" step="any" required>
+    </label>
+    <label>Coeficiente de disipación térmica (h):
+      <input type="number" id="h" step="any" required>
+    </label>
+    <label>Tiempo total (s):
+      <input type="number" id="tiempoTotal" step="any" required>
+    </label>
+    <label>Paso de tiempo (dt):
+      <input type="number" id="dt" step="any" required>
+    </label>
+    <label>Tipo de carga:
+      <select id="tipoCarga">
+        <option value="constante">Constante</option>
+        <option value="oscilatoria">Oscilatoria</option>
+        <option value="aleatoria">Aleatoria</option>
+      </select>
+    </label>
+    <button type="submit">Iniciar Simulación</button>
+  </form>
+
+  <p id="stats"></p>
+  <canvas id="grafica"></canvas>
+  <button id="descargarCSV">Descargar CSV</button>
+
+  <!-- Carga del archivo JS externo -->
+  <script src="simulador.js"></script>
+</body>
+</html>
